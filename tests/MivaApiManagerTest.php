@@ -96,3 +96,37 @@ it('accepts a Guzzle client instance for http_client', function () {
 
     expect($options['http_client'] ?? null)->toBe($httpClient);
 });
+
+it('passes the timestamp option through to the Miva client', function () {
+    config()->set('miva.connections.default.api.timestamp', false);
+
+    $apiClient = resolve(MivaApiManager::class)->connection();
+    $apiClient->func('ProductList_Load_Query')->add();
+
+    expect(decodeRequest($apiClient))->not->toHaveKey('Miva_Request_Timestamp');
+});
+
+it('sets a default Guzzle timeout when http_client does not set one', function () {
+    $options = resolve(MivaApiManager::class)->connection()->client()->getOptions();
+
+    expect($options['http_client'] ?? [])->toMatchArray([
+        'verify' => false,
+        'timeout' => 300,
+    ]);
+});
+
+it('keeps the default Guzzle timeout above a longer Miva timeout', function () {
+    config()->set('miva.connections.default.api.timeout', 600);
+
+    $options = resolve(MivaApiManager::class)->connection()->client()->getOptions();
+
+    expect($options['http_client']['timeout'] ?? null)->toBe(660);
+});
+
+it('keeps a Guzzle timeout set in http_client, including zero', function () {
+    config()->set('miva.connections.default.api.http_client', ['timeout' => 0]);
+
+    $options = resolve(MivaApiManager::class)->connection()->client()->getOptions();
+
+    expect($options['http_client'] ?? [])->toBe(['timeout' => 0]);
+});
