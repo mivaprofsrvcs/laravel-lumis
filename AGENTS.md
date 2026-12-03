@@ -81,7 +81,7 @@ You are expected to be an expert in modern PHP and Laravel package development.
 - **PHP:** `^8.3` (see `composer.json`).
 - **Laravel:** `illuminate/support` `^10 || ^11 || ^12 || ^13`. Do not use APIs unavailable
   in the **lowest** supported version (Laravel 10).
-- **Miva client:** `pdeans/miva-api` `^3.1` — the primary Miva JSON API dependency.
+- **Miva client:** `pdeans/miva-api` `^3.1.1` — the primary Miva JSON API dependency.
 - **Autoloading:** PSR-4 — `MVPS\Lumis\` → `src/`, `Tests\` → `tests/`.
 - **Standards:** PSR-12 formatting (Pint); PHPStan level 8.
 

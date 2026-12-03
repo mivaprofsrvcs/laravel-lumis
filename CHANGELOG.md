@@ -8,7 +8,7 @@
 - fix: `lumis:install` reports when `config/miva.php` already exists instead of claiming it was published
 - feat: pass the `timestamp` connection option through to the Miva client
 - feat: default Guzzle's request `timeout` to 300 seconds, or to the Miva `timeout` plus 60 seconds when that is longer, unless `http_client` sets one, so a stalled store can't hang a worker indefinitely
-- chore: require `pdeans/miva-api` `^3.1` for Guzzle 8 support and the Guzzle security floor
+- fix: require `pdeans/miva-api` `^3.1.1`, so a request that fails (for example on a connection error) no longer leaves its queued functions on the shared connection to be sent with the next caller's request; also brings Guzzle 8 support and the Guzzle security floor
 - docs: correct the `range` example to `Operations=1-100` and document `timeout`, `timestamp`, and the Guzzle timeout in `config/miva.php`
 - build: test PHP 8.3, 8.4, and 8.5 on Laravel 12 and 13 with lowest and highest dependencies; bump `actions/checkout` to v6 and `actions/cache` to v5; raise dev dependency floors
 - chore: `CLAUDE.md` imports `AGENTS.md` instead of duplicating it
