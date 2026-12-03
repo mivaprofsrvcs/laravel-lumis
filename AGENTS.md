@@ -5,8 +5,8 @@ Guidance for making safe, consistent changes to the **`mvps/laravel-lumis`** pac
 and documentation. The aim is changes that match the existing code, stay backward
 compatible, and pass the quality gates on the first try.
 
-> **Single source of truth.** `CLAUDE.md` and `AGENTS.md` are kept byte-for-byte
-> identical. When you change one, mirror the change to the other in the same commit.
+> **Single source of truth.** This file holds the guidance. `CLAUDE.md` only imports it
+> (`@AGENTS.md`) so Claude Code loads the same content; edit this file, not `CLAUDE.md`.
 
 ## Quick reference
 
@@ -24,9 +24,9 @@ Run the narrowest check that covers your change, then `composer lint` and `compo
 before finalizing. CI runs Pest, PHPStan, and Pint and must stay green.
 
 **Dependencies are not locked in git** — `composer.lock` is `.gitignore`d. Use
-`composer update` locally to install/refresh; CI resolves the latest versions matching
-`composer.json` on every run, so the code must work against the newest allowed releases
-of every dependency.
+`composer update` locally to install/refresh. CI resolves dependencies fresh on every run,
+across PHP 8.3, 8.4, and 8.5 on Laravel 12 and 13, with both the lowest and the newest
+allowed releases, so the code must work across that whole range.
 
 ## What this package is
 
@@ -81,7 +81,7 @@ You are expected to be an expert in modern PHP and Laravel package development.
 - **PHP:** `^8.3` (see `composer.json`).
 - **Laravel:** `illuminate/support` `^10 || ^11 || ^12 || ^13`. Do not use APIs unavailable
   in the **lowest** supported version (Laravel 10).
-- **Miva client:** `pdeans/miva-api` `^3.0` — the primary Miva JSON API dependency.
+- **Miva client:** `pdeans/miva-api` `^3.1.1` — the primary Miva JSON API dependency.
 - **Autoloading:** PSR-4 — `MVPS\Lumis\` → `src/`, `Tests\` → `tests/`.
 - **Standards:** PSR-12 formatting (Pint); PHPStan level 8.
 
@@ -89,7 +89,7 @@ Testing / tooling (dev dependencies): `orchestra/testbench` `^10.8 || ^11.0`
 (Testbench 10 → Laravel 12, Testbench 11 → Laravel 13), `pestphp/pest` `^4`,
 `phpstan/phpstan` `^2`, `laravel/pint` `^1`.
 
-> The Miva client uses **Guzzle 7.10+** as its HTTP transport. Do not change the HTTP
+> The Miva client uses **Guzzle 7.15.2+ or 8.0.1+** as its HTTP transport. Do not change the HTTP
 > client implementation or its transport layer unless explicitly instructed. Apply all
 > request customization through Guzzle request options (the `api.http_client` connection key).
 
@@ -216,8 +216,8 @@ Change management:
 ## Documentation
 
 - Update `README.md` when you change public API, installation steps, configuration, or
-  user-facing behavior. Add a `CHANGELOG.md` entry under `[Unreleased]` for notable changes
-  (match the tone of existing entries).
+  user-facing behavior. Add a `CHANGELOG.md` entry under the upcoming version's heading
+  (for example `## [v2.2.0](...compare/2.1.0...2.2.0) - YYYY-MM-DD`; there is no
+  `[Unreleased]` section) and match the tone of existing entries.
 - Keep documentation concise, accurate, and aligned with the repo's tone.
 - Do not add new documentation files unless explicitly requested.
-- This guidance is duplicated in `CLAUDE.md` and `AGENTS.md` — update both together.

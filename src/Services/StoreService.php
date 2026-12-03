@@ -96,7 +96,7 @@ final readonly class StoreService
      */
     public function authHeaderValue(): string
     {
-        if (empty($this->auth['username']) || empty($this->auth['password'])) {
+        if ($this->auth === []) {
             return '';
         }
 

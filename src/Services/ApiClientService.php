@@ -155,7 +155,7 @@ class ApiClientService
             }
         };
 
-        $isAssoc = array_keys($filters) !== range(0, count($filters) - 1);
+        $isAssoc = array_filter(array_keys($filters), 'is_string') !== [];
 
         if ($isAssoc) {
             // Assoc map

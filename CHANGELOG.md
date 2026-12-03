@@ -1,6 +1,19 @@
 # Release Notes
 
-## [v2.1.0](https://github.com/mivaprofsrvcs/laravel-lumis/compare/2.0.0...2.1.1)
+## [v2.2.0](https://github.com/mivaprofsrvcs/laravel-lumis/compare/2.1.0...2.2.0) - 2026-12-03
+
+- fix: register the raw `pdeans\Miva\Api\Client` binding with the deferred `MivaApiServiceProvider`, so it resolves before `ApiClientService` has been used
+- fix: keep HTTP Basic auth when the store username or password is `"0"`
+- fix: treat filter lists with gaps in their keys (for example after `array_filter`) as lists instead of sending a filter named after the key
+- fix: `lumis:install` reports when `config/miva.php` already exists instead of claiming it was published
+- feat: pass the `timestamp` connection option through to the Miva client
+- feat: default Guzzle's request `timeout` to 300 seconds, or to the Miva `timeout` plus 60 seconds when that is longer, unless `http_client` sets one, so a stalled store can't hang a worker indefinitely
+- fix: require `pdeans/miva-api` `^3.1.1`, so a request that fails (for example on a connection error) no longer leaves its queued functions on the shared connection to be sent with the next caller's request; also brings Guzzle 8 support and the Guzzle security floor
+- docs: correct the `range` example to `Operations=1-100` and document `timeout`, `timestamp`, and the Guzzle timeout in `config/miva.php`
+- build: test PHP 8.3, 8.4, and 8.5 on Laravel 12 and 13 with lowest and highest dependencies; bump `actions/checkout` to v6 and `actions/cache` to v5; raise dev dependency floors
+- chore: `CLAUDE.md` imports `AGENTS.md` instead of duplicating it
+
+## [v2.1.0](https://github.com/mivaprofsrvcs/laravel-lumis/compare/2.0.0...2.1.0) - 2026-06-09
 
 - feat: add Laravel 13 support (`illuminate/support: ^13.0`)
 - build: widen `orchestra/testbench` to `^10.8|^11.0` so the suite runs against Laravel 12 and 13

@@ -34,14 +34,19 @@ return [
                 'verify_ssl' => (bool) env('MM_API_VERIFY_SSL', false),
                 // Optional API client settings:
                 // 'hmac' => 'sha256',
+                // 'timestamp' => true,
+                // Miva's server-side request timeout in seconds (X-Miva-API-Timeout header).
                 // 'timeout' => 30,
                 // 'binary_encoding' => 'base64',
-                // 'range' => '1-100',
+                // Operations range for resuming a partial multi-call request.
+                // 'range' => 'Operations=1-100',
                 // 'ssh_auth' => [
                 //     'username' => env('MM_API_SSH_USERNAME'),
                 //     'private_key' => env('MM_API_SSH_PRIVATE_KEY'),
                 //     'algorithm' => 'sha256',
                 // ],
+                // Guzzle options. Guzzle's 'timeout' defaults to 300 seconds, or to the Miva
+                // 'timeout' plus 60 seconds when that is longer.
                 // 'http_client' => [
                 //     // List of Guzzle options:
                 //     // https://docs.guzzlephp.org/en/stable/request-options.html

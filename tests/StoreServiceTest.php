@@ -51,3 +51,13 @@ it('normalizes store paths and urls when provided without slashes', function () 
         ->and($store->rootUrl())->toBe('https://demo.test/mm5/')
         ->and($store->graphicsUrl())->toBe('https://demo.test/mm5/graphics/00000099/');
 });
+
+it('includes basic auth header when the password is "0"', function () {
+    config()->set('miva.default', 'default');
+    config()->set('miva.connections.default.store.auth.username', 'u');
+    config()->set('miva.connections.default.store.auth.password', '0');
+
+    $store = resolve(StoreService::class);
+
+    expect($store->authHeader()['Authorization'] ?? null)->toBe('Basic ' . base64_encode('u:0'));
+});

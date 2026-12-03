@@ -41,6 +41,7 @@ class MivaApiServiceProvider extends ServiceProvider implements DeferrableProvid
         return [
             MivaApiManager::class,
             ApiClientService::class,
+            MivaApiClient::class,
         ];
     }
 }
