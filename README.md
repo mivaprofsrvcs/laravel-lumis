@@ -4,7 +4,7 @@
 <a href="https://packagist.org/packages/mvps/laravel-lumis"><img src="https://img.shields.io/packagist/v/mvps/laravel-lumis" alt="Latest Stable Version"></a>
 <a href="https://github.com/mivaprofsrvcs/laravel-lumis/actions/workflows/tests.yml"><img src="https://github.com/mivaprofsrvcs/laravel-lumis/actions/workflows/tests.yml/badge.svg" alt="Build Status"></a>
 <a href="https://packagist.org/packages/mvps/laravel-lumis"><img src="https://img.shields.io/packagist/dt/mvps/laravel-lumis" alt="Total Downloads"></a>
-<a href="LICENSE.md"><img src="https://img.shields.io/packagist/l/mvps/laravel-lumis" alt="License"></a>
+<a href="LICENSE"><img src="https://img.shields.io/packagist/l/mvps/laravel-lumis" alt="License"></a>
 </p>
 
 # Introduction
