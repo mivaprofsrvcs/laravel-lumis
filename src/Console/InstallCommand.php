@@ -48,15 +48,24 @@ class InstallCommand extends Command
      */
     protected function publishConfig(): void
     {
+        $force = (bool) $this->option('force');
+        $alreadyExists = file_exists(config_path('miva.php'));
+
         $this->info('Publishing configuration file (config/miva.php)...');
 
         $this->call('vendor:publish', [
             '--provider' => 'MVPS\\Lumis\\Providers\\LumisServiceProvider',
             '--tag' => 'lumis-config',
-            '--force' => (bool) $this->option('force'),
+            '--force' => $force,
         ]);
 
         $this->newLine();
+
+        if ($alreadyExists && ! $force) {
+            $this->components->warn('config/miva.php already exists and was not changed. Run with --force to overwrite it.');
+
+            return;
+        }
 
         $this->components->info('Configuration published');
     }

@@ -71,3 +71,15 @@ it('supports the --force option and still publishes config', function (): void {
 
     expect(File::exists($this->configPath))->toBeTrue();
 });
+
+it('reports an existing config file instead of claiming it was published', function (): void {
+    /** @var \Tests\TestCase $this */
+    File::put($this->configPath, '<?php return [];');
+
+    $this->artisan('lumis:install --no-env --no-next')
+        ->expectsOutputToContain('config/miva.php already exists')
+        ->doesntExpectOutputToContain('Configuration published')
+        ->assertExitCode(0);
+
+    expect(File::get($this->configPath))->toBe('<?php return [];');
+});
