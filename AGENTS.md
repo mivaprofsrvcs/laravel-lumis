@@ -5,8 +5,8 @@ Guidance for making safe, consistent changes to the **`mvps/laravel-lumis`** pac
 and documentation. The aim is changes that match the existing code, stay backward
 compatible, and pass the quality gates on the first try.
 
-> **Single source of truth.** `CLAUDE.md` and `AGENTS.md` are kept byte-for-byte
-> identical. When you change one, mirror the change to the other in the same commit.
+> **Single source of truth.** This file holds the guidance. `CLAUDE.md` only imports it
+> (`@AGENTS.md`) so Claude Code loads the same content; edit this file, not `CLAUDE.md`.
 
 ## Quick reference
 
@@ -220,4 +220,3 @@ Change management:
   (match the tone of existing entries).
 - Keep documentation concise, accurate, and aligned with the repo's tone.
 - Do not add new documentation files unless explicitly requested.
-- This guidance is duplicated in `CLAUDE.md` and `AGENTS.md` — update both together.
