@@ -241,3 +241,31 @@ it('applies ondemandcolumns via filters parameter (and not the argument)', funct
         expect($odc['value'])->toBe(['attributes']);
     }
 });
+
+it('builds filters from a list with gaps in its keys', function () {
+    $apiClient = resolve(ApiClientService::class);
+
+    $apiClient->listLoadQuery(
+        function: 'OrderList_Load_Query',
+        filters: [
+            0 => [
+                'ondemandcolumns' => ['items'],
+            ],
+            2 => [
+                'search' => [
+                    [
+                        'field' => 'id',
+                        'operator' => 'EQ',
+                        'value' => 123,
+                    ],
+                ],
+            ],
+        ]
+    );
+
+    $req = decodeRequest($apiClient);
+
+    expect(findFilter($req, 'ondemandcolumns')['value'] ?? null)->toBe(['items']);
+    expect(findFilter($req, 'search')['value'][0]['field'] ?? null)->toBe('id');
+    expect(findFilter($req, '2'))->toBeNull();
+});
