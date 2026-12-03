@@ -1,5 +1,7 @@
 <?php
 
+use MVPS\Lumis\MivaApiManager;
+use MVPS\Lumis\Providers\MivaApiServiceProvider;
 use MVPS\Lumis\Services\ApiClientService;
 use MVPS\Lumis\Services\StoreService;
 use pdeans\Miva\Api\Client as MivaApiClient;
@@ -32,4 +34,10 @@ it('applies SSL verification flags from config', function () {
     expect($apiClient->client()->getOptions()['http_client'] ?? [])->toMatchArray([
         'verify' => true,
     ]);
+});
+
+it('lists every binding it registers as a deferred service', function () {
+    $provider = new MivaApiServiceProvider(app());
+
+    expect($provider->provides())->toContain(MivaApiManager::class, ApiClientService::class, MivaApiClient::class);
 });
