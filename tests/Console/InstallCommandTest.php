@@ -83,3 +83,10 @@ it('reports an existing config file instead of claiming it was published', funct
 
     expect(File::get($this->configPath))->toBe('<?php return [];');
 });
+
+it('prints ssl verification on in the env example', function (): void {
+    /** @var \Tests\TestCase $this */
+    $this->artisan('lumis:install --no-next')
+        ->expectsOutputToContain('MM_API_VERIFY_SSL=true')
+        ->assertExitCode(0);
+});

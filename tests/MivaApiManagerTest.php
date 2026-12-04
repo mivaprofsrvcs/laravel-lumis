@@ -130,3 +130,21 @@ it('keeps a Guzzle timeout set in http_client, including zero', function () {
 
     expect($options['http_client'] ?? [])->toBe(['timeout' => 0]);
 });
+
+it('verifies ssl by default in the published config', function () {
+    putenv('MM_API_VERIFY_SSL');
+
+    $config = require dirname(__DIR__) . '/config/miva.php';
+
+    expect($config['connections']['default']['api']['verify_ssl'])->toBeTrue();
+});
+
+it('verifies ssl when a connection does not set verify_ssl', function () {
+    $api = config('miva.connections.default.api');
+    unset($api['verify_ssl']);
+    config()->set('miva.connections.default.api', $api);
+
+    $options = resolve(MivaApiManager::class)->connection()->client()->getOptions();
+
+    expect($options['http_client']['verify'] ?? null)->toBeTrue();
+});

@@ -129,7 +129,7 @@ class MivaApiManager extends Manager
      */
     protected function httpClientOptions(array $api): mixed
     {
-        $httpClient = $api['http_client'] ?? ['verify' => (bool) ($api['verify_ssl'] ?? false)];
+        $httpClient = $api['http_client'] ?? ['verify' => (bool) ($api['verify_ssl'] ?? true)];
 
         if (! is_array($httpClient) || array_key_exists('timeout', $httpClient)) {
             return $httpClient;
