@@ -31,7 +31,6 @@ return [
                 'key' => env('MM_API_KEY'),
                 'token' => env('MM_API_TOKEN'),
                 'url' => env('MM_API_URL'),
-                // Set MM_API_VERIFY_SSL=false only for a local dev store with a self-signed certificate.
                 'verify_ssl' => (bool) env('MM_API_VERIFY_SSL', true),
                 // Optional API client settings:
                 // 'hmac' => 'sha256',

@@ -95,7 +95,6 @@ class InstallCommand extends Command
             'MM_API_KEY=api-signature-key',
             'MM_API_TOKEN=api-access-token',
             'MM_API_URL="${MM_STORE_URL}${MM_STORE_ROOT_PATH}json.mvc"',
-            '# Set to false only for a local dev store with a self-signed certificate.',
             'MM_API_VERIFY_SSL=true',
         ];
 
