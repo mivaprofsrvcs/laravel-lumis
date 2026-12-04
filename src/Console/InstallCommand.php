@@ -62,7 +62,9 @@ class InstallCommand extends Command
         $this->newLine();
 
         if ($alreadyExists && ! $force) {
-            $this->components->warn('config/miva.php already exists and was not changed. Run with --force to overwrite it.');
+            $this->components->warn(
+                'config/miva.php already exists and was not changed. Run with --force to overwrite it.'
+            );
 
             return;
         }
@@ -93,7 +95,8 @@ class InstallCommand extends Command
             'MM_API_KEY=api-signature-key',
             'MM_API_TOKEN=api-access-token',
             'MM_API_URL="${MM_STORE_URL}${MM_STORE_ROOT_PATH}json.mvc"',
-            'MM_API_VERIFY_SSL=false',
+            '# Set to false only for a local dev store with a self-signed certificate.',
+            'MM_API_VERIFY_SSL=true',
         ];
 
         foreach ($lines as $line) {
