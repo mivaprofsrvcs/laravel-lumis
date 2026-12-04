@@ -1,5 +1,10 @@
 # Release Notes
 
+## [v2.3.0](https://github.com/mivaprofsrvcs/laravel-lumis/compare/2.2.0...2.3.0) - 2026-12-04
+
+- feat: SSL certificate verification is now on by default. `config/miva.php` defaults `verify_ssl` to `true` when `MM_API_VERIFY_SSL` is unset, a connection without `verify_ssl` verifies, and `lumis:install` prints `MM_API_VERIFY_SSL=true`. Apps with a published `config/miva.php` and `MM_API_VERIFY_SSL` set keep their current behavior; set it to `false` only for a local dev store with a self-signed certificate
+- build: raise the PHPStan dev floor to `^2.4.0`
+
 ## [v2.2.0](https://github.com/mivaprofsrvcs/laravel-lumis/compare/2.1.0...2.2.0) - 2026-12-03
 
 - fix: register the raw `pdeans\Miva\Api\Client` binding with the deferred `MivaApiServiceProvider`, so it resolves before `ApiClientService` has been used
